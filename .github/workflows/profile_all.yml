@@ -67,6 +67,10 @@ jobs:
       - name: Get the solver name
         run:  echo "SOLNAME=$(echo ${{ matrix.solver }} | cut -c1-6)" >> $GITHUB_ENV
 
+      - name: Disable unused Microsoft package source
+        if: startsWith(matrix.os, 'ubuntu')
+        run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.{list,sources}
+
       - name: Run `sudo apt update`
         run: sudo apt update || true  # Otherwise, free-disk-space or other actions relying on `apt` may fail
 
